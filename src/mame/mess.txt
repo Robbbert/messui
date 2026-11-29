@@ -1790,7 +1790,6 @@ nintendo/nes_vt369_vtunknown.cpp
 -hkb502
 -hkb502a
 -lxcap
--lxcmcybao             // need roms
 -lxcmcysp
 -lxcmcyspa
 -lxcyber
@@ -3903,7 +3902,6 @@ tvgames/spg2xx_jakks_sharp.cpp
 
 tvgames/spg2xx_lexibook.cpp
 -cybrtvbb
--maxicybr                       // need roms
 
 tvgames/spg2xx_mysprtch.cpp
 
@@ -3952,10 +3950,15 @@ tvgames/trkfldch.cpp
 tvgames/tvgame.cpp
 
 tvgames/xavix.cpp
+-ekara             // silent exit
+-ekaraa            // silent exit
+-ekarag            // ekara
+-ekaraj            // silent exit
 -ekaramix
+-ekaraphs          // ekara
+-ekaras            // ekara
 -epitch
 -epo_crok
--epo_efdx
 -epo_epp
 -epo_epp2
 -epo_epp3
@@ -3963,46 +3966,39 @@ tvgames/xavix.cpp
 -epo_epps
 -epo_esdx
 -epo_esht
--epo_fish
 -epo_hamd
--epo_mail
 -epo_stad
 -epo_strk
 -epo_strkp
 -evio
 -hikara
 -hippofr
+-isinger            // silent exit
 -ltv_tam
 -multiplt
 -rad_bassp
 -rad_bb
 -rad_bb2
 -rad_bass
--rad_hnt
--rad_hnt2
 -rad_fb
+-rad_hnt           // inputs
+-rad_hnt2          // inputs
 -rad_madf
 -rad_mtrk
 -rad_mtrkp
 -rad_ping
 -rad_pingp
--rad_rh
 -rad_socr
 -tak_beyu
 -tak_beyb
 -tak_comt
 -tak_daig
 -tak_zuba
--tvpc_dor
--tvpc_ham
--tvpc_hk
--tvpc_tom
 
-//tvgames/xavix2.cpp   // haze mnw
+//tvgames/xavix2.cpp
 
-tvgames/xavix_superxavix.cpp
+tvgames/xavix_superxavix.cpp    // vertical jitter on most games
 -anpanmdx
--apmj2009
 -ban_gkrj
 -ban_kksj
 -ban_ordj
@@ -4010,7 +4006,6 @@ tvgames/xavix_superxavix.cpp
 -ban_ult
 -ban_um2j
 -ban_utmj
--epo_doka
 -epo_kabj
 -epo_ntpj
 -epo_tfit
@@ -4023,14 +4018,19 @@ tvgames/xavix_superxavix.cpp
 -xavbaseb
 -xavbasebj
 -xavbassf
+-xavbowl             // can't bowl
+-xavbowlj            // can't bowl
 -xavbox
 -xavboxj
+-xavgolf             // can't swing
+-xavgolfj            // can't swing
 -xavtenni
 -xavtennij
 
 tvgames/xavix_xavix2000.cpp
 -ban_omt
 -ban_onep
+-drgqst         // useless
 -duelmast
 -epo_ebox
 -epo_es2j
