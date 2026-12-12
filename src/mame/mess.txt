@@ -723,7 +723,7 @@ epoch/gamepock.cpp
 
 epoch/scv.cpp
 
-//epson/hx20.cpp     // grey screen
+//epson/hx20.cpp     // W:useless
 
 epson/px4.cpp
 
@@ -1099,6 +1099,8 @@ homebrew/z80dev.cpp
 //homelab/braiplus.cpp  // no screen
 
 homelab/homelab.cpp
+
+//hp/hp150.cpp              // W:useless
 
 //hp/hp16500.cpp  // mnw
 
@@ -1854,6 +1856,8 @@ nokia/mikromik.cpp
 nokia/mikromikko2.cpp
 
 //nokia/nokia_3310.cpp    // mnw
+
+//northstar/advantage.cpp      // beeps
 
 //northstar/horizon.cpp  // switems rejected
 
@@ -3950,13 +3954,13 @@ tvgames/trkfldch.cpp
 tvgames/tvgame.cpp
 
 tvgames/xavix.cpp
--ekara             // silent exit
--ekaraa            // silent exit
--ekarag            // ekara
--ekaraj            // silent exit
+-ekara             // W:silent exit
+-ekaraa            // W:silent exit
+-ekarag            // W:ekara
+-ekaraj            // W:silent exit
 -ekaramix
--ekaraphs          // ekara
--ekaras            // ekara
+-ekaraphs          // W:ekara
+-ekaras            // W:ekara
 -epitch
 -epo_crok
 -epo_epp
@@ -3973,7 +3977,7 @@ tvgames/xavix.cpp
 -evio
 -hikara
 -hippofr
--isinger            // silent exit
+-isinger            // W:silent exit
 -ltv_tam
 -multiplt
 -rad_bassp
@@ -3981,8 +3985,8 @@ tvgames/xavix.cpp
 -rad_bb2
 -rad_bass
 -rad_fb
--rad_hnt           // inputs
--rad_hnt2          // inputs
+-rad_hnt           // W:inputs
+-rad_hnt2          // W:inputs
 -rad_madf
 -rad_mtrk
 -rad_mtrkp
@@ -4018,19 +4022,19 @@ tvgames/xavix_superxavix.cpp    // vertical jitter on most games
 -xavbaseb
 -xavbasebj
 -xavbassf
--xavbowl             // can't bowl
--xavbowlj            // can't bowl
+-xavbowl             // W:can't bowl
+-xavbowlj            // W:can't bowl
 -xavbox
 -xavboxj
--xavgolf             // can't swing
--xavgolfj            // can't swing
+-xavgolf             // W:can't swing
+-xavgolfj            // W:can't swing
 -xavtenni
 -xavtennij
 
 tvgames/xavix_xavix2000.cpp
 -ban_omt
 -ban_onep
--drgqst         // useless
+-drgqst         // W:useless
 -duelmast
 -epo_ebox
 -epo_es2j
