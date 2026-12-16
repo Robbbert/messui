@@ -1632,9 +1632,13 @@ nec/pc9821.cpp
 -pc9821nr166            // mnw
 -pc9821nw150            // mnw
 -pc9821ra20             // mnw
+-pc9821ra40
 -pc9821ra266            // mnw
 -pc9821ra333            // mnw
+-pc9821v166             // need roms
+-pc9821v200             // need roms
 -pc9821xa16             // mnw
+-pc9821xa7
 -pc9821xv13             // mnw
 
 nec/pc98ha.cpp
