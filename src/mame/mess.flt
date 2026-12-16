@@ -1606,24 +1606,27 @@ nec/pc8401a.cpp
 
 nec/pc8801.cpp
 
-//nec/pc88va.cpp  // pc88va nw, so pc88va2 omitted
+//nec/pc88va.cpp        // pc88va nw, so pc88va2 omitted
 
 nec/pc9801.cpp
--pc9801us    // mnw
--pc9801bx2   // mnw
+-pc9801da               // need roms
+-pc9801us               // mnw
+-pc9801bx2              // mnw
 
 nec/pc9801_epson.cpp
--pc286ls      // foreign error at start
--pc286u      // black screen
--pc386m      // mnw
+-pc286ls                // foreign error at start
+-pc286u                 // black screen
+-pc386m                 // mnw
 -pc386v
--pc486mu     // mnw
--pc486se     // mnw
+-pc486mu                // mnw
+-pc486se                // mnw
 
 nec/pc9821.cpp
--pc9821ap2              // W:pc9821as nw
+-pc9801bx4              // need roms
+-pc9821ap2              // W:pc9821as
 -pc9821as               // mnw
 -pc9821ce               // asks for floppy but can't boot
+-pc9821cx2
 -pc9821cx3              // mnw
 -pc9821nr15             // mnw
 -pc9821nr166            // mnw
