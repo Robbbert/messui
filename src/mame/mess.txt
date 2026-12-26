@@ -1259,7 +1259,7 @@ jpm/guab.cpp       // arcade swlist
 
 //kawai/ksp10.cpp  // no screen
 
-//kawai/r100.cpp   // no sound
+//kawai/r100.cpp   // need roms
 
 //kawai/sx240.cpp // no screen
 
@@ -1609,9 +1609,7 @@ nec/pc8801.cpp
 //nec/pc88va.cpp        // pc88va nw, so pc88va2 omitted
 
 nec/pc9801.cpp
--pc9801da               // need roms
--pc9801us               // mnw
--pc9801bx2              // mnw
+-pc9801bx2              // cache error
 
 nec/pc9801_epson.cpp
 -pc286ls                // foreign error at start
@@ -1622,9 +1620,9 @@ nec/pc9801_epson.cpp
 -pc486se                // mnw
 
 nec/pc9821.cpp
--pc9801bx4              // need roms
+-pc9801bx4              // cache error
 -pc9821ap2              // W:pc9821as
--pc9821as               // mnw
+-pc9821as               // cache error
 -pc9821ce               // asks for floppy but can't boot
 -pc9821cx2
 -pc9821cx3              // mnw
@@ -1635,8 +1633,8 @@ nec/pc9821.cpp
 -pc9821ra40
 -pc9821ra266            // mnw
 -pc9821ra333            // mnw
--pc9821v166             // need roms
--pc9821v200             // need roms
+-pc9821v166             // black screen
+-pc9821v200             // black screen
 -pc9821xa16             // mnw
 -pc9821xa7
 -pc9821xv13             // mnw
