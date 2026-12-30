@@ -2783,6 +2783,7 @@ sega/megadriv_rad.cpp
 -banmrid
 
 sega/megadriv_unksoc.cpp
+-pxp3_51                 // need roms
 
 //sega/megatech.cpp  // U:arcade
 
