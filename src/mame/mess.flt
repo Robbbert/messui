@@ -1259,7 +1259,7 @@ jpm/guab.cpp       // arcade swlist
 
 //kawai/ksp10.cpp  // no screen
 
-//kawai/r100.cpp   // need roms
+kawai/r100.cpp
 
 //kawai/sx240.cpp // no screen
 
@@ -1483,6 +1483,8 @@ mits/mits680b.cpp
 mitsubishi/multi8.cpp
 
 //mitsubishi/trium.cpp       // no screen
+
+//monroe/oc8820.cpp          // need roms
 
 //moog/memorymoog.cpp        // no screen
 
@@ -2783,7 +2785,7 @@ sega/megadriv_rad.cpp
 -banmrid
 
 sega/megadriv_unksoc.cpp
--pxp3_51                 // need roms
+-pxp3_51                   // choose game 1, get game 3
 
 //sega/megatech.cpp  // U:arcade
 
