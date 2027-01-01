@@ -2423,7 +2423,10 @@ pc/pcipc_sis.cpp    // to be checked
 -so30h
 
 pc/pcipc_via.cpp
+-5via77              // need roms
 -ct6vta2
+-nmc5vm5             // need roms
+-p5mvp3              // need roms
 
 pc/poisk1.cpp
 
