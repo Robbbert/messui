@@ -65,6 +65,9 @@
     uppercase mode, and expands the optional detached numeric keypad
     to 20 keys.
 
+    CCE's Exato Pro is another Brazilian clone of the Enhancer ][
+    keyboard, with only minor differences.
+
 *********************************************************************/
 
 #include "emu.h"
@@ -132,6 +135,18 @@ protected:
 	virtual void mem_map(address_map &map) override ATTR_COLD;
 };
 
+class exatopro_keyboard_device : public videnh2_device
+{
+public:
+	// device type constructor
+	exatopro_keyboard_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock);
+
+protected:
+	// device_t implementation
+	virtual ioport_constructor device_input_ports() const override ATTR_COLD;
+	virtual const tiny_rom_entry *device_rom_region() const override ATTR_COLD;
+};
+
 videnh2_device::videnh2_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, u32 clock)
 	: device_t(mconfig, type, tag, owner, clock)
 	, device_a2kbd_interface(mconfig, *this)
@@ -151,6 +166,11 @@ videnh2_device::videnh2_device(const machine_config &mconfig, const char *tag, d
 
 uniap2ti_device::uniap2ti_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock)
 	: videnh2_device(mconfig, A2KBD_UNIAP2TI, tag, owner, clock)
+{
+}
+
+exatopro_keyboard_device::exatopro_keyboard_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock)
+	: videnh2_device(mconfig, A2KBD_EXATOPRO, tag, owner, clock)
 {
 }
 
@@ -392,6 +412,25 @@ static INPUT_PORTS_START(uniap2ti)
 	PORT_BIT(0x010, IP_ACTIVE_LOW, IPT_KEYBOARD) PORT_CODE(KEYCODE_0_PAD) PORT_CHAR(UCHAR_MAMEKEY(0_PAD))
 INPUT_PORTS_END
 
+static INPUT_PORTS_START(exatoprokb)
+	PORT_INCLUDE(videnh2)
+
+	PORT_MODIFY("R1")
+	PORT_BIT(0x001, IP_ACTIVE_LOW, IPT_KEYBOARD) PORT_NAME("CR") PORT_CODE(KEYCODE_ENTER) PORT_CHAR(0x0d)
+
+	PORT_MODIFY("R6")
+	PORT_BIT(0x002, IP_ACTIVE_LOW, IPT_UNUSED)
+
+	PORT_MODIFY("R7")
+	PORT_BIT(0x001, IP_ACTIVE_LOW, IPT_KEYBOARD) PORT_NAME("Keypad CR") PORT_CODE(KEYCODE_ENTER_PAD) PORT_CHAR(UCHAR_MAMEKEY(ENTER_PAD))
+
+	PORT_MODIFY("R8")
+	PORT_BIT(0x001, IP_ACTIVE_LOW, IPT_UNUSED)
+
+	PORT_MODIFY("R9")
+	PORT_BIT(0x001, IP_ACTIVE_LOW, IPT_UNUSED)
+INPUT_PORTS_END
+
 ioport_constructor videnh2_device::device_input_ports() const
 {
 	return INPUT_PORTS_NAME(videnh2);
@@ -400,6 +439,11 @@ ioport_constructor videnh2_device::device_input_ports() const
 ioport_constructor uniap2ti_device::device_input_ports() const
 {
 	return INPUT_PORTS_NAME(uniap2ti);
+}
+
+ioport_constructor exatopro_keyboard_device::device_input_ports() const
+{
+	return INPUT_PORTS_NAME(exatoprokb);
 }
 
 void videnh2_device::device_add_mconfig(machine_config &config)
@@ -421,6 +465,11 @@ ROM_START(uniap2ti)
 	ROM_LOAD("unitron_apii+_keyboard.ic3", 0x000, 0x800, CRC(edc43205) SHA1(220cc21d86f1ab63a301ae7a9c5ff0f3f6cddb70))
 ROM_END
 
+ROM_START(exatoprokb)
+	ROM_REGION(0x800, "firmware", 0)
+	ROM_LOAD("exato-kb.bin", 0x000, 0x800, CRC(d348b63b) SHA1(18ac5984dd3a45cdcd4565b973dc2714be904bd3))
+ROM_END
+
 const tiny_rom_entry *videnh2_device::device_rom_region() const
 {
 	return ROM_NAME(videnh2);
@@ -431,8 +480,14 @@ const tiny_rom_entry *uniap2ti_device::device_rom_region() const
 	return ROM_NAME(uniap2ti);
 }
 
+const tiny_rom_entry *exatopro_keyboard_device::device_rom_region() const
+{
+	return ROM_NAME(exatoprokb);
+}
+
 } // anonymous namespace
 
 // device type definitions
 DEFINE_DEVICE_TYPE_PRIVATE(A2KBD_VIDENH2, device_a2kbd_interface, videnh2_device, "videnh2", "Videx Keyboard Enhancer ][")
 DEFINE_DEVICE_TYPE_PRIVATE(A2KBD_UNIAP2TI, device_a2kbd_interface, uniap2ti_device, "uniap2ti", "Unitron AP II+ Teclado Inteligente")
+DEFINE_DEVICE_TYPE_PRIVATE(A2KBD_EXATOPRO, device_a2kbd_interface, exatopro_keyboard_device, "exatoprokb", "CCE Exato Pro keyboard")

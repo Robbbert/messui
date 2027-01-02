@@ -175,6 +175,7 @@ public:
 	void dodo(machine_config &config);
 	void albert(machine_config &config);
 	void ivelultr(machine_config &config);
+	void exatopro(machine_config &config);
 	void apple2p(machine_config &config);
 	void apple2pe(machine_config &config);
 	void apple2_map(address_map &map) ATTR_COLD;
@@ -889,20 +890,13 @@ void apple2_state::ivelultr(machine_config &config)
 	m_kbd->mode_callback().set(m_video, FUNC(a2_video_device::an2_w)); // not actually AN2 here
 }
 
-#if 0
-void apple2_state::laba2p(machine_config &config)
+void apple2_state::exatopro(machine_config &config)
 {
 	apple2p(config);
-	MCFG_MACHINE_START_OVERRIDE(apple2_state,laba2p)
+	m_screen->set_screen_update(m_video, NAME((&a2_video_device::screen_update<a2_video_device::model::EXATO_PRO, true, true>)));
 
-	config.device_remove("sl0");
-	config.device_remove("sl3");
-	config.device_remove("sl6");
-
-//  A2BUS_LAB_80COL("sl3", A2BUS_LAB_80COL).set_onboard(m_a2bus);
-	A2BUS_IWM_FDC("sl6", A2BUS_IWM_FDC).set_onboard(m_a2bus);
+	m_kbd->set_default_option("exatopro");
 }
-#endif
 
 /***************************************************************************
 
@@ -1273,6 +1267,16 @@ ROM_START(dodo)
 	ROM_LOAD( "dodo2732.bin", 0x3000, 0x1000, CRC(405cdb0c) SHA1(3ed133eb94ee33194c668c4ee3f67885dd489d13) )
 ROM_END
 
+ROM_START(exatopro)
+	ROM_REGION(0x2000,"gfx1",0)
+	ROM_LOAD( "exato-gc.bin", 0x0000, 0x0800, CRC(8c92fc65) SHA1(e3150c8687e61ea4ffed224fbb0c5e6a0407ab97) )
+
+	ROM_REGION(0x4000, "maincpu",0)
+	ROM_LOAD( "exato-d0.bin", 0x1000, 0x1000, CRC(a7533a08) SHA1(453c4c04da6926bfabd69ee584c875c6e5845721) )
+	ROM_LOAD( "exato-e0.bin", 0x2000, 0x1000, CRC(0d494efd) SHA1(a2fd1223a3ca0cfee24a6afe66ea3c4c144dd98e) )
+	ROM_LOAD( "exato-f0.bin", 0x3000, 0x1000, CRC(65af1fe5) SHA1(943fb81254702a97cb0fa2c00b0426fc949d76ca) )
+ROM_END
+
 } // anonymous namespace
 
 //    YEAR  NAME      PARENT  COMPAT  MACHINE   INPUT   CLASS          INIT        COMPANY                FULLNAME
@@ -1291,6 +1295,7 @@ COMP( 1982, ace1000,  apple2, 0,      ace100,   apple2, apple2_state, empty_init
 COMP( 1982, uniap2en, apple2, 0,      uniap2,   apple2, apple2_state, empty_init, u8"Unitron Eletrônica", "Unitron AP II (in English)", MACHINE_SUPPORTS_SAVE )
 COMP( 1982, uniap2pt, apple2, 0,      uniap2,   apple2, apple2_state, empty_init, u8"Unitron Eletrônica", "Unitron AP II (in Brazilian Portuguese)", MACHINE_SUPPORTS_SAVE )
 COMP( 1982, craft2p,  apple2, 0,      apple2p,  apple2, apple2_state, empty_init, "Microcraft Microcomputadores", "Craft ][+", MACHINE_IMPERFECT_GRAPHICS | MACHINE_SUPPORTS_SAVE ) // inverse/flashing text doesn't look OK
+COMP( 1985, exatopro, apple2, 0,      exatopro, apple2, apple2_state, empty_init, "CCE",                 "MC-4000 Exato Pro", MACHINE_SUPPORTS_SAVE )
 COMP( 1984, ivelultr, apple2, 0,      ivelultr, apple2, apple2_state, empty_init, "Ivasim",              "Ivel Ultra", MACHINE_SUPPORTS_SAVE )
 COMP( 1985, prav8m,   apple2, 0,      apple2p,  apple2, apple2_state, empty_init, "Pravetz",             "Pravetz 8M", MACHINE_SUPPORTS_SAVE )
 COMP( 1985, space84,  apple2, 0,      apple2p,  apple2, apple2_state, empty_init, "ComputerTechnik/IBS", "Space 84",   MACHINE_SUPPORTS_SAVE )
