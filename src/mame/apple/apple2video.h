@@ -19,7 +19,7 @@ class a2_video_device : public device_t, public device_palette_interface, public
 {
 public:
 	// Models with different text-mode behavior. II includes the II+ and IIE includes the IIc and IIc Plus.
-	enum class model : u8 { II, II_J_PLUS, IVEL_ULTRA, DODO, IIE, PRAVETZ_8C, IIGS };
+	enum class model : u8 { II, II_J_PLUS, IVEL_ULTRA, DODO, EXATO_PRO, IIE, PRAVETZ_8C, IIGS };
 
 	// construction/destruction
 	a2_video_device(const machine_config &mconfig, const char *tag, device_t *owner, uint32_t clock);
